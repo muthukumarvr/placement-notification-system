@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Placement Notification System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>🏢 Placement Notification System</h1>
+        <div class="cards">
+            <div class="card">
+                <h2>➕ Add Student</h2>
+                <p>Store student details (name, email, CGPA, dept, skills)</p>
+                <a href="/add-student"><button>Go</button></a>
+            </div>
+            <div class="card">
+                <h2>📋 Add Placement</h2>
+                <p>Enter company, eligibility criteria, and drive details</p>
+                <a href="/add-placement"><button>Go</button></a>
+            </div>
+            <div class="card">
+                <h2>🚀 Trigger Notification</h2>
+                <p>Run AI eligibility and send emails</p>
+                <button id="notifyBtn">Notify Now</button>
+                <div id="result"></div>
+            </div>
+        </div>
+    </div>
+    <script>
+        document.getElementById('notifyBtn').addEventListener('click', function() {
+            const placementId = prompt('Enter Placement ID to notify:');
+            if (placementId) {
+                fetch(`/api/notify/${placementId}`, { method: 'POST' })
+                    .then(res => res.json())
+                    .then(data => {
+                        document.getElementById('result').innerHTML = `<pre>${JSON.stringify(data, null, 2)}</pre>`;
+                    })
+                    .catch(err => {
+                        document.getElementById('result').innerHTML = 'Error: ' + err;
+                    });
+            }
+        });
+    </script>
+</body>
+</html>

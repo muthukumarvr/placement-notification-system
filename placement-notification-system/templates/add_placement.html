@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Placement Drive</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h2>Add Placement Drive</h2>
+        <form id="placementForm">
+            <input type="text" id="company" placeholder="Company Name" required>
+            <input type="text" id="role" placeholder="Job Role" required>
+            <input type="number" id="required_cgpa" placeholder="Required CGPA" step="0.01" required>
+            <input type="text" id="required_skills" placeholder="Required Skills (comma-separated)">
+            <input type="text" id="departments" placeholder="Allowed Departments (comma-separated)">
+            <input type="date" id="date" required>
+            <input type="text" id="venue" placeholder="Venue" required>
+            <input type="url" id="registration_link" placeholder="Registration Link" required>
+            <button type="submit">Add Placement</button>
+        </form>
+        <div id="response"></div>
+        <a href="/">← Back</a>
+    </div>
+    <script>
+        document.getElementById('placementForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const data = {
+                company: document.getElementById('company').value,
+                role: document.getElementById('role').value,
+                required_cgpa: parseFloat(document.getElementById('required_cgpa').value),
+                required_skills: document.getElementById('required_skills').value,
+                departments: document.getElementById('departments').value,
+                date: document.getElementById('date').value,
+                venue: document.getElementById('venue').value,
+                registration_link: document.getElementById('registration_link').value
+            };
+            fetch('/api/placements', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            })
+            .then(res => res.json())
+            .then(data => {
+                document.getElementById('response').innerHTML = `<p>✅ ${data.message} (ID: ${data.id})</p>`;
+                document.getElementById('placementForm').reset();
+            })
+            .catch(err => {
+                document.getElementById('response').innerHTML = `<p>❌ Error: ${err}</p>`;
+            });
+        });
+    </script>
+</body>
+</html>

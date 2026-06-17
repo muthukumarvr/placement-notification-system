@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Student</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h2>Add Student</h2>
+        <form id="studentForm">
+            <input type="text" id="name" placeholder="Full Name" required>
+            <input type="email" id="email" placeholder="Email" required>
+            <input type="number" id="cgpa" placeholder="CGPA" step="0.01" required>
+            <input type="text" id="department" placeholder="Department (e.g., CSE)" required>
+            <input type="text" id="skills" placeholder="Skills (comma-separated)">
+            <button type="submit">Add Student</button>
+        </form>
+        <div id="response"></div>
+        <a href="/">← Back</a>
+    </div>
+    <script>
+        document.getElementById('studentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const data = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                cgpa: parseFloat(document.getElementById('cgpa').value),
+                department: document.getElementById('department').value,
+                skills: document.getElementById('skills').value
+            };
+            fetch('/api/students', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            })
+            .then(res => res.json())
+            .then(data => {
+                document.getElementById('response').innerHTML = `<p>✅ ${data.message} (ID: ${data.id})</p>`;
+                document.getElementById('studentForm').reset();
+            })
+            .catch(err => {
+                document.getElementById('response').innerHTML = `<p>❌ Error: ${err}</p>`;
+            });
+        });
+    </script>
+</body>
+</html>
